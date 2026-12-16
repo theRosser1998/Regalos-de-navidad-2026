@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062b22">
+  <title>Regalos de Navidad 🎄</title>
+  <style>
+    :root{--green:#062b22;--green2:#0b4434;--gold:#e8c878;--cream:#fff8e9;--red:#a83232}
+    *{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;color:var(--cream);background:radial-gradient(ellipse at top,#15533e 0,#092f26 45%,#041b17 100%);min-height:100vh}
+    .snow{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 150px 70px,#fff,transparent),radial-gradient(2px 2px at 220px 180px,#fff,transparent);background-size:260px 220px;animation:snow 12s linear infinite}
+    @keyframes snow{to{background-position:0 220px}}
+    main{width:min(720px,92%);margin:auto;padding:38px 0 60px;text-align:center;position:relative}
+    .eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+    h1{font-size:clamp(38px,9vw,64px);line-height:1.03;margin:14px 0;color:#fff4d7;text-shadow:0 3px 24px #e8c87855}
+    .sub{font:16px/1.6 Arial,sans-serif;color:#e5eadf;max-width:540px;margin:0 auto 22px}
+    .tree{font-size:70px;filter:drop-shadow(0 0 18px #f5d77a88);margin:10px}
+    .panel{background:#fff9ed0d;border:1px solid #e8c87866;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 18px 50px #0003;backdrop-filter:blur(5px)}
+    .count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+    .unit{background:#041d18;border:1px solid #c9a95d66;border-radius:12px;padding:12px 15px;min-width:70px}
+    .unit strong{display:block;font: bold 26px Arial,sans-serif;color:var(--gold)} .unit span{font:10px Arial,sans-serif;letter-spacing:1px}
+    label{display:block;text-align:left;font:13px Arial,sans-serif;color:#f0dca9;margin:14px 0 7px}
+    input,textarea{width:100%;border:1px solid #d9bd7a88;background:#fffdf7;color:#19372d;border-radius:10px;padding:13px;font:15px Arial,sans-serif;outline:none}
+    textarea{min-height:115px;resize:vertical}
+    .check{display:flex;align-items:center;gap:8px;text-align:left;font:13px Arial,sans-serif;margin:12px 0}.check input{width:auto}
+    button{border:0;border-radius:999px;background:linear-gradient(135deg,#f1d68d,#c69a45);color:#183126;padding:13px 22px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 7px 20px #0003}
+    button:disabled{opacity:.55;cursor:not-allowed}.wide{width:100%;margin-top:14px}
+    .gift{font-size:32px}.notice{font:13px/1.5 Arial,sans-serif;color:#e7dfc9;min-height:20px;margin-top:12px}
+    .admin{margin-top:30px;text-align:left}.admin h2{text-align:center;color:var(--gold)}
+    .hidden{display:none!important}.message{background:#fff8e9;color:#254337;border-radius:14px;padding:16px;margin:12px 0;text-align:left}.message small{color:#6b756b}
+    footer{font:12px Arial,sans-serif;color:#c9d5c9;margin-top:30px}
+    @media(max-width:420px){.panel{padding:18px}.unit{min-width:62px;padding:10px}.unit strong{font-size:22px}}
+  </style>
+</head>
+<body>
+<div class="snow"></div>
+<main>
+  <div class="eyebrow">Una sorpresa para compartir</div>
+  <div class="tree">🎄</div>
+  <h1>Regalos de<br>Navidad</h1>
+  <p class="sub">La magia de la Navidad también está en las palabras. Déjame un mensaje, un deseo o una sorpresa para abrirla juntos el 25 de diciembre.</p>
+
+  <section class="panel">
+    <div class="gift">🎁 ✨ 🎁</div>
+    <h2 id="countTitle">La sorpresa se abrirá en…</h2>
+    <div id="countdown" class="count">
+      <div class="unit"><strong id="days">--</strong><span>DÍAS</span></div>
+      <div class="unit"><strong id="hours">--</strong><span>HORAS</span></div>
+      <div class="unit"><strong id="mins">--</strong><span>MINUTOS</span></div>
+      <div class="unit"><strong id="secs">--</strong><span>SEGUNDOS</span></div>
+    </div>
+    <p class="sub">Puedes dejar tu regalo desde ahora. Los mensajes se mostrarán en la página el día de Navidad.</p>
+  </section>
+
+  <section class="panel">
+    <div class="gift">💌</div>
+    <h2>Deja tu regalo</h2>
+    <form id="giftForm">
+      <label for="sender">Tu nombre (opcional)</label>
+      <input id="sender" maxlength="60" placeholder="¿Quién envía este regalo?">
+      <label for="message">Tu mensaje</label>
+      <textarea id="message" maxlength="1200" required placeholder="Escribe aquí tus buenos deseos…"></textarea>
+      <label class="check"><input type="checkbox" id="anonymous"> Enviar como regalo anónimo</label>
+      <button class="wide" id="sendBtn" type="submit">Enviar mi regalo 🎁</button>
+      <div id="sendStatus" class="notice" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="panel hidden" id="openedSection">
+    <div class="gift">🌟</div><h2>¡Llegó la Navidad!</h2>
+    <p class="sub">Estos son los mensajes que llegaron con cariño.</p>
+    <div id="messages"></div>
+  </section>
+
+  <section class="panel admin">
+    <h2>Acceso de administrador</h2>
+    <p class="notice">Inicia sesión con el correo y la contraseña que creaste en Firebase Authentication.</p>
+    <form id="loginForm">
+      <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="wide" type="submit">Iniciar sesión</button>
+    </form>
+    <div id="adminStatus" class="notice" aria-live="polite"></div>
+    <button id="logoutBtn" class="wide hidden" type="button">Cerrar sesión</button>
+  </section>
+  <footer>Hecho con cariño y espíritu navideño ✨</footer>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+  // Configuración de Firebase de tu proyecto
+  const firebaseConfig = {
+    apiKey: "AIzaSyCnD3KOtHK_RwfDzPWm8r5AsZrgKk1mw5Y",
+    authDomain: "regalos-de-navidad-2026.firebaseapp.com",
+    projectId: "regalos-de-navidad-2026",
+    storageBucket: "regalos-de-navidad-2026.firebasestorage.app",
+    messagingSenderId: "826846555218",
+    appId: "1:826846555218:web:7a755d90947ab794b0838b",
+    measurementId: "G-H6Q35L6Y8L"
+  };
+
+  const unlockAt = new Date("2026-12-25T00:00:00-06:00");
+  const statusEl = document.getElementById("sendStatus");
+  let db, auth;
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    auth = firebase.auth();
+  } catch (e) {
+    statusEl.textContent = "No se pudo iniciar Firebase. Revisa la configuración y la conexión.";
+  }
+
+  function updateCountdown() {
+    const diff = unlockAt.getTime() - Date.now();
+    if (diff <= 0) {
+      document.getElementById("countTitle").textContent = "¡La Navidad llegó!";
+      document.getElementById("countdown").classList.add("hidden");
+      document.getElementById("openedSection").classList.remove("hidden");
+      if (auth && auth.currentUser) loadMessages();
+      return;
+    }
+    const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+    document.getElementById("days").textContent = d;
+    document.getElementById("hours").textContent = h;
+    document.getElementById("mins").textContent = m;
+    document.getElementById("secs").textContent = s;
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+
+  document.getElementById("anonymous").addEventListener("change", e => {
+    document.getElementById("sender").disabled = e.target.checked;
+    if (e.target.checked) document.getElementById("sender").value = "";
+  });
+
+  document.getElementById("giftForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!db) { statusEl.textContent = "Firebase todavía no está conectado."; return; }
+    const btn = document.getElementById("sendBtn");
+    const sender = document.getElementById("anonymous").checked ? "Anónimo" : (document.getElementById("sender").value.trim() || "Alguien especial");
+    const message = document.getElementById("message").value.trim();
+    if (!message) { statusEl.textContent = "Escribe un mensaje antes de enviarlo."; return; }
+    btn.disabled = true; statusEl.textContent = "Enviando tu regalo…";
+    try {
+      await db.collection("gifts").add({sender, message, createdAt: new Date().toISOString()});
+      document.getElementById("message").value = "";
+      document.getElementById("sender").value = "";
+      statusEl.textContent = "¡Tu regalo fue enviado! Gracias por compartir cariño. 🎄";
+    } catch (err) {
+      statusEl.textContent = "No se pudo enviar. Revisa que Firestore esté creado y que las reglas estén publicadas.";
+    } finally { btn.disabled = false; }
+  });
+
+  async function loadMessages() {
+    const target = document.getElementById("messages");
+    target.innerHTML = "";
+    try {
+      const snap = await db.collection("gifts").orderBy("createdAt", "asc").get();
+      if (snap.empty) { target.textContent = "Todavía no hay regalos."; return; }
+      snap.forEach(doc => {
+        const data = doc.data();
+        const card = document.createElement("div"); card.className = "message";
+        const who = document.createElement("strong"); who.textContent = data.sender || "Anónimo";
+        const body = document.createElement("p"); body.textContent = data.message || "";
+        const date = document.createElement("small"); date.textContent = "Un regalo enviado con cariño";
+        card.append(who, body, date); target.append(card);
+      });
+    } catch (err) {
+      target.textContent = "No se pudieron cargar los mensajes. Comprueba que has iniciado sesión y que las reglas permiten leerlos.";
+    }
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("adminStatus");
+    if (!auth) { msg.textContent = "Firebase no está conectado."; return; }
+    msg.textContent = "Iniciando sesión…";
+    try {
+      await auth.signInWithEmailAndPassword(document.getElementById("email").value.trim(), document.getElementById("password").value);
+      msg.textContent = "Sesión iniciada correctamente.";
+      if (Date.now() >= unlockAt.getTime()) loadMessages();
+    } catch (err) { msg.textContent = "No se pudo iniciar sesión. Revisa tu correo y contraseña."; }
+  });
+  document.getElementById("logoutBtn").addEventListener("click", () => auth.signOut());
+  if (auth) auth.onAuthStateChanged(user => {
+    document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+    document.getElementById("loginForm").classList.toggle("hidden", !!user);
+    document.getElementById("adminStatus").textContent = user ? "Administrador conectado." : "";
+    if (user && Date.now() >= unlockAt.getTime()) loadMessages();
+  });
+</script>
+</body>
+</html>
